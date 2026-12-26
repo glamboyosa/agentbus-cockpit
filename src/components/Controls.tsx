@@ -321,6 +321,12 @@ export const Combo: React.FC<{
         .filter((s) => !q || ((s.toLowerCase().includes(q) || !!labels?.[s]?.toLowerCase().includes(q)) && s.toLowerCase() !== q))
         .map((s) => (labels?.[s] ? { value: s, label: labels[s], hint: s } : { value: s, label: s }));
   const shown = open && options.length > 0 && !disabled;
+  const pick = (v: string) => {
+    onChange(v);
+    setTyped(false);
+    setActive(-1);
+    setOpen(false);
+  };
   useEffect(() => {
     if (!open) return;
     const away = (e: MouseEvent) => {
@@ -399,8 +405,7 @@ export const Combo: React.FC<{
             active < options.length
           ) {
             e.preventDefault();
-            onChange(options[active].value);
-            setOpen(false);
+            pick(options[active].value);
           }
         }}
       />
@@ -414,8 +419,7 @@ export const Combo: React.FC<{
           active={active}
           setActive={setActive}
           onPick={(v) => {
-            onChange(v);
-            setOpen(false);
+            pick(v);
             picked.current = true;
             input.current?.focus();
           }}
